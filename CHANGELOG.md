@@ -1,5 +1,10 @@
 # Cambios
 
+## 0.3.2
+
+- Corregido el error de Python al pulsar el botón de Geografilia en una composición creada desde el menú de QGIS.
+- Ese botón funciona también si el panel aún no estaba abierto: la hoja de impresión aparece en cuanto hay un gráfico dibujado.
+
 ## 0.3.1
 
 - Corregido un cierre inesperado de QGIS al abrir el panel en Windows. Ocurría cuando QGIS arrancaba con `System32` como carpeta de trabajo, algo que pasa si el acceso directo del instalador apunta a una carpeta que no existe (por ejemplo, con acentos en el nombre de usuario).

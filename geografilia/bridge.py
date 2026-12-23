@@ -51,6 +51,8 @@ class Bridge(QObject):
         self.layer = None
         self.task = None
         self.polygon_task = None
+        self.page_ready = False
+        self.waiting_layout = None  # asked for before the page could listen
         self.project = QgsProject.instance()
         self.canvas = iface.mapCanvas()
 
@@ -142,6 +144,12 @@ class Bridge(QObject):
         self.extentChanged.emit(json.dumps(
             [box.xMinimum(), box.yMinimum(), box.xMaximum(), box.yMaximum()]))
 
+    def compose_in(self, layout_name):
+        if self.page_ready:
+            self.composeIn.emit(layout_name)
+        else:
+            self.waiting_layout = layout_name
+
     def _task_failed(self, message):
         self.log(message)
         self.problem.emit(self.tr("No se ha podido leer la capa: {}").format(message))
@@ -153,7 +161,11 @@ class Bridge(QObject):
 
     @pyqtSlot()
     def ready(self):
+        self.page_ready = True
         self.send_layers()
+        if self.waiting_layout is not None:
+            self.composeIn.emit(self.waiting_layout)
+            self.waiting_layout = None
 
     @pyqtSlot(str)
     def load(self, layer_id):

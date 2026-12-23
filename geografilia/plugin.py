@@ -56,7 +56,8 @@ class GeografiliaPlugin:
         self.open_panel()
         if self.panel is not None:
             self.panel.activateWindow()
-            self.panel.bridge.composeIn.emit(designer.layout().name())
+            # layout() may come back as a plain QgsLayout, which has no name.
+            self.panel.bridge.compose_in(designer.masterLayout().name())
 
     def open_panel(self):
         # The browser engine is only started on first use, so QGIS startup stays fast.

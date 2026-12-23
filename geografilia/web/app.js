@@ -2,7 +2,7 @@
 (function () {
   const $ = id => document.getElementById(id), F = Fmt, EMBED = window.GEOGRAFILIA_EMBED;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let ds = null, incoming = null, qgis = null, chart = null, gl = null, cleanup = null, polys = null, polyState = 'none', view = null, sel = new Set(), rendered = null, note = '';
+  let ds = null, incoming = null, qgis = null, chart = null, gl = null, cleanup = null, polys = null, polyState = 'none', view = null, sel = new Set(), rendered = null, note = '', waiting = null;
   const S = Object.assign({ chart: 'enjambre', scope: 'todo', theme: 'noche', ramp: 'brasa', layout: 'mapa', f: {}, o: {}, title: {} }, EMBED ? EMBED.state : null);
   if (!EMBED) try { const p = JSON.parse(localStorage.getItem('geografilia')); if (p) { S.theme = p.theme; S.ramp = p.ramp; } } catch (e) { /* first run */ }
   let T = Theme.make(S.theme, S.ramp);
@@ -57,8 +57,9 @@
   const say = (title, msg) => { $('empty').innerHTML = `<b>${F.esc(title)}</b><span>${F.esc(msg)}</span>`; $('empty').hidden = false; };
 
   /* A chart that fails must never take the rest of the session with it. */
+  function toLayout(name) { waiting = null; sheet.want(name); qgis.listLayouts(); }
   function draw() {
-    try { paintChart(); } catch (e) {
+    try { paintChart(); if (rendered && waiting) toLayout(waiting); } catch (e) {
       console.error(e); try { wipe('Este gráfico no se ha podido dibujar', 'Prueba con otros campos. El detalle está en el registro de mensajes de QGIS, pestaña Geografilia.'); } catch (again) { chart = gl = null; }
     }
   }
@@ -243,7 +244,7 @@
     q.fieldsReady.connect(s => { schema = JSON.parse(s); if (!schema.fields.length) { ds = null; $('busy').hidden = true; panel(); return wipe('Sin campos que dibujar', 'Esta capa no tiene campos numéricos, de texto ni de fecha.'); } if (schema.chosen.length) read(); else pick(); });
     q.layerEdited.connect(() => { if (ds && $('picker').hidden) load(ds.id); });
     q.datasetStarted.connect(s => { incoming = new Data.Dataset(JSON.parse(s)); }); q.columnReady.connect(s => incoming.add(JSON.parse(s))); q.datasetReady.connect(() => { const d = incoming; incoming = null; if (d.n) useDataset(d); else { ds = null; $('busy').hidden = true; wipe('Capa vacía', 'Esta capa no tiene entidades.'); } });
-    q.layoutsReady.connect(s => sheet.open(JSON.parse(s))); q.composeIn.connect(n => { if (!rendered) return toast('Dibuja un gráfico y elige Exportar › Composición de impresión.'); sheet.want(n); qgis.listLayouts(); });
+    q.layoutsReady.connect(s => sheet.open(JSON.parse(s))); q.composeIn.connect(n => { if (rendered) return toLayout(n); waiting = n; setTimeout(() => { if (waiting) toast('Dibuja un gráfico y se abrirá la hoja de impresión.'); }, 2500); });
     q.polygonsReady.connect((s, end) => { polys = (polys || []).concat(JSON.parse(s)); if (end) { polyState = 'ready'; $('busy').hidden = true; if (S.chart === 'relieve') draw(); else if (gl && gl.shapes) gl.shapes(polys); } });
     q.selectionChanged.connect(s => { if (!ds) return; sel = new Set(JSON.parse(s).map(f => ds.rowOf.get(f)).filter(i => i !== undefined)); afterSelection(); });
     q.extentChanged.connect(s => { view = JSON.parse(s); if (S.scope === 'vista') soon(); }); q.problem.connect(m => { $('busy').hidden = true; toast(m); }); q.ready();
