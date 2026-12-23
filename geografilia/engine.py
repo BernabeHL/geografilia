@@ -18,6 +18,17 @@ def prepare_environment():
         return
     os.environ.setdefault("QTWEBENGINE_CHROMIUM_FLAGS", GPU_FLAGS)
     _expose_osgeo4w_dlls()
+    _leave_system_directory()
+
+
+def _leave_system_directory():
+    # Chromium aborts, taking QGIS with it, when the working directory is System32. Windows
+    # starts QGIS there if the shortcut's folder does not exist, which happens when the
+    # installer garbles a user name with accents.
+    system = os.path.normcase(os.path.realpath(os.environ.get("SYSTEMROOT", r"C:\Windows")))
+    current = os.path.normcase(os.path.realpath(os.getcwd()))
+    if current == system or current.startswith(system + os.sep):
+        os.chdir(os.path.expanduser("~"))
 
 
 def _expose_osgeo4w_dlls():

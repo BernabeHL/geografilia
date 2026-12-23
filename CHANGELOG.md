@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.3.1
+
+- Corregido un cierre inesperado de QGIS al abrir el panel en Windows. Ocurría cuando QGIS arrancaba con `System32` como carpeta de trabajo, algo que pasa si el acceso directo del instalador apunta a una carpeta que no existe (por ejemplo, con acentos en el nombre de usuario).
+
 ## 0.3.0
 
 - Los gráficos se llevan al compositor de impresión como elementos nativos, con caja, fondo y textos editables, y se pueden actualizar sin perder los retoques.
