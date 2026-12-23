@@ -1,0 +1,17 @@
+[general]
+name=Geografilia
+qgisMinimumVersion=4.0
+description=Gráficos espectaculares, animados y en 3D, vinculados en vivo con el mapa.
+about=Geografilia convierte cualquier capa vectorial en un estudio visual. Incluye escenas 3D aceleradas por GPU (enjambre de entidades, relieve de datos, torres hexagonales) y gráficos animados: cordillera, lluvia, colmena, acordes, sankey, río, carrera de barras y más. Lo que se selecciona en el gráfico se selecciona en el mapa, y el gráfico puede seguir la vista o la selección de QGIS. Las gráficas se llevan al compositor de impresión con su caja, fondo y textos editables. Exporta PDF, PNG de alta resolución, SVG y HTML interactivo. Funciona sin conexión.
+version=0.3.0
+author=Bernabé Hinojosa
+email=147592037+BernabeHL@users.noreply.github.com
+
+category=Vector
+icon=icon.svg
+tags=charts,graphs,3d,visualization,dataviz,webgl,echarts,plots
+experimental=True
+deprecated=False
+homepage=https://github.com/BernabeHL/geografilia
+repository=https://github.com/BernabeHL/geografilia
+tracker=https://github.com/BernabeHL/geografilia/issues

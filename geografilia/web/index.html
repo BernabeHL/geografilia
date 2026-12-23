@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Geografilia</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header id="bar">
+  <label class="layer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 5-9 5-9-5zM3 14l9 5 9-5"/></svg><select id="layer" aria-label="Capa"></select></label>
+  <button id="reload" class="icon" title="Volver a leer la capa" aria-label="Volver a leer la capa"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2-4.9M19 4v4h-4"/></svg></button>
+  <div class="seg" id="scope" role="group" aria-label="Qué entidades se muestran">
+    <button data-v="todo" title="Usar toda la capa">Todo</button><button data-v="vista" title="El gráfico sigue lo que se ve en el mapa">Vista del mapa</button><button data-v="seleccion" title="El gráfico usa solo lo seleccionado en QGIS">Selección</button>
+  </div>
+  <div id="chip" hidden><span id="chipText"></span><button id="zoom" title="Acercar el mapa a la selección">Ver en el mapa</button><button id="clear" title="Quitar la selección" aria-label="Quitar la selección">✕</button></div>
+  <span class="grow"></span>
+  <button id="show" class="icon" title="Presentar: oculta los controles (Esc para volver)" aria-label="Presentar"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <details id="export"><summary>Exportar</summary><div class="menu"><button data-x="print">Composición de impresión<small>Con su caja, textos y fondo; también en PDF</small></button><button data-x="png">Imagen PNG<small>Alta resolución, para informes</small></button><button data-x="svg">Dibujo SVG<small>Editable en Illustrator o Inkscape</small></button><button data-x="html">Página interactiva<small>Un solo archivo para compartir</small></button></div></details>
+</header>
+<aside id="side"><div id="controls"></div></aside>
+<main>
+  <div id="head"><div><h1 id="title" contenteditable="plaintext-only" spellcheck="false" title="Pulsa para escribir tu título"></h1><p id="sub"></p></div><div id="legend"></div></div>
+  <div id="layouts" hidden></div>
+  <div id="stage"><div id="chart"></div><div id="scene" hidden></div><div id="empty" hidden></div><form id="picker" hidden></form><div id="busy" hidden><i></i><i></i><i></i><i></i><i></i></div></div>
+  <p id="foot"></p>
+</main>
+<nav id="strip" aria-label="Tipos de gráfico"></nav>
+<form id="print" hidden></form>
+<div id="gltip" hidden></div><div id="band" hidden></div><div id="toast" role="status" hidden></div>
+<script src="lib/echarts.min.js"></script>
+<script src="lib/three.bundle.js"></script>
+<script src="qrc:///qtwebchannel/qwebchannel.js"></script>
+<script src="theme.js"></script>
+<script src="data.js"></script>
+<script src="charts.js"></script>
+<script src="scenes.js"></script>
+<script src="print.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
